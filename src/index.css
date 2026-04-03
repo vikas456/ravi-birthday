@@ -1,0 +1,32 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ivory: #faf7f2;
+  --ivory-mid: #f5f0e8;
+  --ivory-deep: #ede8e0;
+  --ivory-border: #d8cfc0;
+  --ivory-border-mid: #c0b8a8;
+  --brown-dark: #2a1e10;
+  --brown-mid: #4a3a28;
+  --brown-light: #6a5a40;
+  --brown-muted: #9a8870;
+  --brown-faint: #b0a090;
+  --gold: #c8a840;
+  --gold-light: #e8c030;
+  --gold-pale: #fff8c0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--ivory);
+  font-family: 'Jost', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100%;
+}

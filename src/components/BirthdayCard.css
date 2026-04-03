@@ -1,0 +1,152 @@
+/* ─── Scene & 3-D flip ─────────────────────────────────────────── */
+
+.birthday-card-scene {
+  width: min(98vw, 1200px);
+  height: min(88vh, 700px);
+  perspective: 1400px;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.card-flipper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* When open: rotate to reveal inside */
+.birthday-card-scene.is-open .card-flipper {
+  transform: rotateY(-180deg);
+}
+
+/* ─── Shared face styles ────────────────────────────────────────── */
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 0.5px solid var(--ivory-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* ─── FRONT face ────────────────────────────────────────────────── */
+
+.card-front {
+  background: var(--ivory);
+  display: flex;
+  align-items: stretch;
+}
+
+/* ─── BACK (inside) face ────────────────────────────────────────── */
+
+.card-back {
+  background: var(--ivory-mid);
+  display: flex;
+  transform: rotateY(180deg);
+}
+
+/* ─── Inside left panel ─────────────────────────────────────────── */
+
+.card-inside-left {
+  flex: 0 0 46%;
+  background: var(--ivory-mid);
+  border-right: 0.5px solid var(--ivory-border);
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+
+/* ─── Inside right panel ────────────────────────────────────────── */
+
+.card-inside-right {
+  flex: 1;
+  background: var(--ivory);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  gap: 16px;
+}
+
+/* ─── Photo ─────────────────────────────────────────────────────── */
+
+.photo-container {
+  width: 85%;
+  height: 55%;
+  border-radius: 1px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--ivory-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.photo-placeholder span {
+  font-size: 10px;
+  color: var(--brown-faint);
+  letter-spacing: 0.08em;
+  font-family: 'Jost', sans-serif;
+  text-align: center;
+}
+
+.photo-placeholder .photo-hint {
+  font-size: 9px;
+  color: var(--ivory-border-mid);
+}
+
+/* ─── Message & from ────────────────────────────────────────────── */
+
+.card-message {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(11px, 1.6vw, 14px);
+  font-style: italic;
+  color: var(--brown-mid);
+  text-align: center;
+  line-height: 1.9;
+}
+
+.card-from {
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--brown-muted);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ─── Flame flicker animation ───────────────────────────────────── */
+
+@keyframes flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1);   opacity: 0.85; }
+  25%       { transform: scaleY(1.08) scaleX(0.92); opacity: 0.9; }
+  50%       { transform: scaleY(0.94) scaleX(1.06); opacity: 0.8; }
+  75%       { transform: scaleY(1.05) scaleX(0.95); opacity: 0.88; }
+}
+
+/* Applied via inline style in Cake.js would be fragile; target via class instead */
+/* Cake SVG wraps the flame ellipses in a <g class="flame"> */
+.flame {
+  transform-origin: 155px 234px;
+  animation: flicker 1.8s ease-in-out infinite;
+}

@@ -1,0 +1,15 @@
+@keyframes burst-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+.burst {
+  transform-origin: center;
+  animation: burst-pulse 2.4s ease-in-out infinite;
+}
+
+.burst-0 { animation-delay: 0s; }
+.burst-1 { animation-delay: 0.5s; }
+.burst-2 { animation-delay: 1.0s; }
+.burst-3 { animation-delay: 1.5s; }
+.burst-4 { animation-delay: 2.0s; }
